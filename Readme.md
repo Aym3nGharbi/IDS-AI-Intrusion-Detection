@@ -22,14 +22,19 @@
 | Features utilisées | 79 |
 | Classes | 32 (6 bénignes + 26 attaques) |
 
+## 🔗 Dataset
+
+Le dataset TII-SSRC-23 est disponible sur Kaggle :
+
+👉 [TII-SSRC-23 sur Kaggle](https://www.kaggle.com/datasets/daniaherzalla/tii-ssrc-23)
+
+> ⚠️ Le dataset fait ~5 GB — à télécharger directement depuis Kaggle
+
 ---
 
 ## 🗂️ Structure du projet
-├── Untitled.ipynb                  # Notebook principal
-├── random_forest_model.pkl         # Modèle Random Forest sauvegardé
-├── xgboost_model.pkl               # Modèle XGBoost sauvegardé
-├── label_encoder.pkl               # Encodeur des labels
-├── preprocessor.pkl                # Preprocesseur des features
+```
+├── IDS.ipynb                       # Notebook principal
 ├── IDS_IA_Presentation.pptx        # Présentation PowerPoint
 ├── benign_vs_malicious.png         # Graphique bénin vs malveillant
 ├── camembert_benin_malveillant.png # Proportion bénin vs malveillant
@@ -39,6 +44,7 @@
 ├── precision_recall.png            # Precision vs Recall par classe
 ├── top10_features.png              # Top 10 features importantes
 └── courbe_apprentissage.png        # Courbe d'apprentissage
+```
 
 ---
 
@@ -98,19 +104,19 @@ XGBClassifier(n_estimators=300, max_depth=6, learning_rate=0.1,
 
 ## 🚀 Comment utiliser
 
-### Installation des dépendances
+### 1. Télécharger le dataset
+👉 [TII-SSRC-23 sur Kaggle](https://www.kaggle.com/datasets/daniaherzalla/tii-ssrc-23)
+
+Placer le fichier `data.csv` dans un dossier `csv/`
+
+### 2. Installer les dépendances
 ```bash
 pip install pandas numpy scikit-learn matplotlib seaborn xgboost joblib
 ```
 
-### Charger les modèles sauvegardés
-```python
-import joblib
-
-rf_model     = joblib.load('random_forest_model.pkl')
-xgb_model    = joblib.load('xgboost_model.pkl')
-le           = joblib.load('label_encoder.pkl')
-preprocessor = joblib.load('preprocessor.pkl')
+### 3. Lancer le notebook
+```bash
+jupyter notebook IDS.ipynb
 ```
 
 ---
