@@ -130,7 +130,6 @@ This academic project was developed collaboratively by:
 
 - Aymen Gharbi
 - Safa Marzouk
-- Salma Maraoui
 
 ## Security and ethical use
 
