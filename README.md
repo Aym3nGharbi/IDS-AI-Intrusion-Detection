@@ -12,11 +12,11 @@
 
 An academic study of supervised multiclass classification of network traffic using TII-SSRC-23. The notebook explores flow-level data, prepares features, and compares Random Forest with XGBoost. It is an offline experiment, not a real-time IDS or a production-ready system.
 
-The project covers data exploration, class imbalance, preprocessing, model evaluation and feature importance. The original notebook outputs and French presentation are preserved as historical evidence.
+The project covers data exploration, class imbalance, preprocessing, model evaluation and feature importance. The notebook includes saved results, and the French presentation summarizes the project.
 
 ## Dataset
 
-TII-SSRC-23 was introduced by Dania Herzalla, Willian T. Lunardi and Martin Andreoni Lopez of the Technology Innovation Institute's Secure Systems Research Center in 2023. See the [original paper](https://arxiv.org/abs/2310.10661) and the [TII publication record](https://www.tii.ae/publications/tii-ssrc-23-dataset-typological-exploration-diverse-traffic-patterns-intrusion). The paper links to the [Kaggle dataset](https://www.kaggle.com/datasets/daniaherzalla/tii-ssrc-23), which includes CSV features and packet captures. Consult the dataset page for current access, attribution and reuse conditions; the dataset license could not be independently confirmed here. No dataset is redistributed in this repository.
+TII-SSRC-23 was introduced by Dania Herzalla, Willian T. Lunardi and Martin Andreoni Lopez of the Technology Innovation Institute's Secure Systems Research Center in 2023. See the [original paper](https://arxiv.org/abs/2310.10661) and the [TII publication record](https://www.tii.ae/publications/tii-ssrc-23-dataset-typological-exploration-diverse-traffic-patterns-intrusion). The paper links to the [Kaggle dataset](https://www.kaggle.com/datasets/daniaherzalla/tii-ssrc-23), which includes CSV features and packet captures. Consult the dataset page for current access, attribution and reuse conditions. No dataset is redistributed in this repository.
 
 | Scope | Recorded value |
 |---|---:|
@@ -27,7 +27,7 @@ TII-SSRC-23 was introduced by Dania Herzalla, Willian T. Lunardi and Martin Andr
 | Model inputs before / after preprocessing | 77 features / 79 transformed columns |
 | Training / test rows | 5,801,723 / 1,450,431 |
 
-These counts describe the CSV loaded in this experiment, not a claim about every distribution of the dataset. The original README estimated the download at around 5 GB; download and extracted sizes may differ. Class proportions above refer to the original loaded CSV, before deduplication.
+These counts describe the CSV loaded in this experiment, not a claim about every distribution of the dataset. Class proportions above refer to the original loaded CSV, before deduplication.
 
 ## ML pipeline
 
@@ -87,7 +87,6 @@ The [per-class precision and recall figure](precision_recall.png) and [subtype d
 - Deduplication before splitting uses the complete labeled dataset. Label encoding also observes all target names before splitting. Input imputation, scaling and one-hot encoding are fitted on train only. Evaluate deduplication and split boundaries carefully in future experiments.
 - The target and other label columns are removed from inputs, but traffic characteristics such as TCP flags can closely reflect attack construction or capture conditions. Audit feature provenance and possible shortcuts; this is a risk, not proof of direct target leakage.
 - Strong class imbalance and very small minority supports make per-class metrics unstable. Report confusion matrices, support and uncertainty, and use a separate validation set for model selection.
-- The original slide deck includes claims of production readiness and generalization that the saved experiment does not establish. It also gives different academic years on its first and last slides. It is retained unmodified as an academic artifact.
 
 ## Technology stack
 
@@ -95,7 +94,7 @@ Python, Jupyter, pandas, NumPy, scikit-learn, XGBoost, Matplotlib, seaborn and j
 
 ## Getting started
 
-The saved outputs can be inspected without downloading data or retraining. A full run is resource intensive: the notebook reports 5.5+ GB for the initial DataFrame alone, before copies, transformation and models. On a 16 GB machine, memory exhaustion is possible; allow substantially more memory and disk space than the CSV size, and potentially hours of compute. No full training was rerun for this documentation update.
+The saved outputs can be inspected without downloading data or retraining. A full run is resource intensive: the notebook reports 5.5+ GB for the initial DataFrame alone, before copies, transformation and models. On a 16 GB machine, memory exhaustion is possible; allow substantially more memory and disk space than the CSV size, and potentially hours of compute.
 
 1. Create and activate a virtual environment, then install dependencies:
 
@@ -105,25 +104,33 @@ The saved outputs can be inspected without downloading data or retraining. A ful
    python -m pip install -r requirements.txt
    ```
 
-2. Obtain the CSV from the linked dataset, subject to its terms. Keep it outside Git. The historical load cell points to `C:\Users\aghar\Downloads\security\csv\data.csv`; change that path locally to your downloaded `data.csv`. Several later save paths also need to be changed to writable local paths.
-3. Run `jupyter notebook IDS.ipynb` and review cells in order. The notebook is preserved as recorded, and a clean top-to-bottom run requires local corrections: the first line of the XGBoost prediction cell has unexpected indentation, and later plotting cells refer to `df_original` without defining it. If recreating plots, retain a copy of the original data before modifying `df`, subject to memory limits. The initial `pip install` cell is optional after installing requirements.
+2. Obtain the CSV from the linked dataset, subject to its terms. Keep it outside Git. Update the notebook’s CSV load path to the location of your downloaded file, for example `path/to/data.csv`. Several later save paths also need to be changed to writable local paths.
+3. Run `jupyter notebook IDS.ipynb` and review cells in order. A clean top-to-bottom run requires local corrections: the first line of the XGBoost prediction cell has unexpected indentation, and later plotting cells refer to `df_original` without defining it. If recreating plots, retain a copy of the original data before modifying `df`, subject to memory limits. The initial `pip install` cell is optional after installing requirements.
 4. Model and encoder exports are local outputs and are not included. Avoid loading serialized models from untrusted sources.
 
-Exact reproduction is not guaranteed: source data/version, full environment, hardware and nondeterminism are not fully captured. Fixes made for a rerun should be recorded separately from the historical outputs.
+Exact reproduction is not guaranteed: source data/version, full environment, hardware and nondeterminism are not fully captured. Record changes to the data, environment and execution settings when rerunning the experiment.
 
 ## Repository structure
 
 ```text
-IDS.ipynb                  Historical notebook and saved outputs
-IDS_IA_Presentation.pptx   Original French academic presentation
+IDS.ipynb                  Notebook and saved outputs
+IDS_IA_Presentation.pptx   French academic presentation
 assets/banner.svg          Portfolio banner
 requirements.txt           Unpinned direct dependencies
-*.png                      Original experiment figures
+*.png                      Experiment figures
 ```
 
-## Contributors and academic documentation
+## Academic documentation
 
-Aymen Gharbi, Safa Marzouk and Salma Maraoui are credited in the [original presentation](IDS_IA_Presentation.pptx). Its title slide says 2024/2025 and its final slide says 2025/2026; the academic year needs confirmation. Rights to publish the shared presentation should be confirmed with all authors and the relevant institution. The deck was already public and remains unchanged.
+The [French presentation](IDS_IA_Presentation.pptx) summarizes the dataset, models and experimental results.
+
+## Contributors
+
+This academic project was developed collaboratively by:
+
+- Aymen Gharbi
+- Safa Marzouk
+- Salma Maraoui
 
 ## Security and ethical use
 
