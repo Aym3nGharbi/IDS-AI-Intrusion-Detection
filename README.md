@@ -12,7 +12,7 @@
 
 An academic study of supervised multiclass classification of network traffic using TII-SSRC-23. The notebook explores flow-level data, prepares features, and compares Random Forest with XGBoost. It is an offline experiment, not a real-time IDS or a production-ready system.
 
-The project covers data exploration, class imbalance, preprocessing, model evaluation and feature importance. The notebook includes saved results, and the French presentation summarizes the project.
+The project covers data exploration, class imbalance, preprocessing, model evaluation and feature importance. The [notebook](notebooks/IDS.ipynb) includes saved results, and the French presentation summarizes the project.
 
 ## Dataset
 
@@ -65,21 +65,21 @@ Saved notebook outputs report:
 
 XGBoost has the higher accuracy by 0.06 percentage points; Random Forest has the higher macro F1 among these two models. Accuracy is dominated by common classes, whereas macro F1 gives each subtype equal weight. Rare-class scores are uncertain: for example, the test set contains only 8 GREETH and 14 Mirai UDP examples. The notebook records about 22 minutes for Random Forest; the presentation states about 60 minutes for XGBoost, without a recorded timer in its notebook output. These are historical observations, not portable benchmarks.
 
-![Model comparison and per-class F1](comparaison_modeles.png)
+![Model comparison and per-class F1](assets/figures/comparaison_modeles.png)
 
 *Historical model comparison and per-class F1. The aggregate chart's vertical axis starts at 85%, which visually magnifies differences.*
 
 ## Data visualization and feature importance
 
-![Original dataset balance](camembert_benin_malveillant.png)
+![Original dataset balance](assets/figures/camembert_benin_malveillant.png)
 
 *Original loaded data before cleaning: benign flows are a very small minority. The pie chart's rounded count is subject to rounding.*
 
-![Random Forest feature importance](top10_features.png)
+![Random Forest feature importance](assets/figures/top10_features.png)
 
 *Random Forest impurity-based feature importance in this experiment. TCP flag counts dominate; importance is not causal evidence or proof that ten features alone achieve the reported score.*
 
-The [per-class precision and recall figure](precision_recall.png) and [subtype distribution](subtype_distribution.png) provide additional detail. The historical [learning curve](courbe_apprentissage.png) uses a 100,000-row resample, a different 50-tree forest and accuracy; a warning reports a class with only one sample for three folds. It does not establish generalization or absence of overfitting.
+The [per-class precision and recall figure](assets/figures/precision_recall.png) and [subtype distribution](assets/figures/subtype_distribution.png) provide additional detail. The historical [learning curve](assets/figures/courbe_apprentissage.png) uses a 100,000-row resample, a different 50-tree forest and accuracy; a warning reports a class with only one sample for three folds. It does not establish generalization or absence of overfitting.
 
 ## Limitations and future work
 
@@ -105,7 +105,7 @@ The saved outputs can be inspected without downloading data or retraining. A ful
    ```
 
 2. Obtain the CSV from the linked dataset, subject to its terms. Keep it outside Git. Update the notebook’s CSV load path to the location of your downloaded file, for example `path/to/data.csv`. Several later save paths also need to be changed to writable local paths.
-3. Run `jupyter notebook IDS.ipynb` and review cells in order. A clean top-to-bottom run requires local corrections: the first line of the XGBoost prediction cell has unexpected indentation, and later plotting cells refer to `df_original` without defining it. If recreating plots, retain a copy of the original data before modifying `df`, subject to memory limits. The initial `pip install` cell is optional after installing requirements.
+3. From the repository root, run `jupyter notebook notebooks/IDS.ipynb` and review cells in order. A clean top-to-bottom run requires local corrections: the first line of the XGBoost prediction cell has unexpected indentation, and later plotting cells refer to `df_original` without defining it. If recreating plots, retain a copy of the original data before modifying `df`, subject to memory limits. The initial `pip install` cell is optional after installing requirements. Relative paths in notebook cells resolve against the kernel working directory, usually `notebooks/` when opened there; check `os.getcwd()` in the kernel. Three plotting cells save PNGs using relative names in that directory. Set explicit output paths if you want to place regenerated figures elsewhere; existing figures are under `assets/figures/`.
 4. Model and encoder exports are local outputs and are not included. Avoid loading serialized models from untrusted sources.
 
 Exact reproduction is not guaranteed: source data/version, full environment, hardware and nondeterminism are not fully captured. Record changes to the data, environment and execution settings when rerunning the experiment.
@@ -113,16 +113,17 @@ Exact reproduction is not guaranteed: source data/version, full environment, har
 ## Repository structure
 
 ```text
-IDS.ipynb                  Notebook and saved outputs
-IDS_IA_Presentation.pptx   French academic presentation
-assets/banner.svg          Portfolio banner
-requirements.txt           Unpinned direct dependencies
-*.png                      Experiment figures
+README.md                         Project overview and instructions
+requirements.txt                  Unpinned direct dependencies
+assets/banner.svg                 Portfolio banner
+assets/figures/                   Eight experiment figures
+docs/IDS_IA_Presentation.pptx     French academic presentation
+notebooks/IDS.ipynb               Notebook and saved outputs
 ```
 
 ## Academic documentation
 
-The [French presentation](IDS_IA_Presentation.pptx) summarizes the dataset, models and experimental results.
+The [French presentation](docs/IDS_IA_Presentation.pptx) summarizes the dataset, models and experimental results.
 
 ## Contributors
 
