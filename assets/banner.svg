@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+<title id="title">AI-Powered Network Intrusion Detection</title><desc id="desc">Network flows pass through a classification grid into benign and malicious traffic streams.</desc>
+<defs><linearGradient id="bg"><stop stop-color="#071322"/><stop offset="1" stop-color="#10283c"/></linearGradient></defs>
+<rect width="1200" height="300" rx="16" fill="url(#bg)"/><path d="M0 280H1200" stroke="#1cd3db" stroke-width="3"/>
+<text x="55" y="70" fill="#49dce0" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">BUILD. BREAK. DEFEND. IMPROVE.</text>
+<text x="55" y="135" fill="#f3f9ff" font-family="Arial,sans-serif" font-weight="700" font-size="35">AI-Powered Network</text>
+<text x="55" y="180" fill="#f3f9ff" font-family="Arial,sans-serif" font-weight="700" font-size="35">Intrusion Detection</text>
+<text x="55" y="224" fill="#b6cbd7" font-family="Arial,sans-serif" font-size="16">Network Traffic Analysis · Machine Learning · Threat Detection</text>
+<g fill="none" stroke="#3ac4d0" stroke-width="2" opacity=".7"><path d="M720 90h85l45 60h62"/><path d="M720 150h192"/><path d="M720 210h85l45-60"/><rect x="912" y="112" width="95" height="76" rx="10"/><path d="M1007 132h46l32-32h53" stroke="#50e3ad"/><path d="M1007 168h46l32 32h53" stroke="#ff7c76"/></g>
+<g fill="#45d6df"><circle cx="720" cy="90" r="6"/><circle cx="720" cy="150" r="6"/><circle cx="720" cy="210" r="6"/><circle cx="938" cy="137" r="4"/><circle cx="959" cy="137" r="4"/><circle cx="980" cy="137" r="4"/><circle cx="938" cy="160" r="4"/><circle cx="959" cy="160" r="4"/><circle cx="980" cy="160" r="4"/></g><circle cx="1138" cy="100" r="7" fill="#50e3ad"/><circle cx="1138" cy="200" r="7" fill="#ff7c76"/>
+</svg>
